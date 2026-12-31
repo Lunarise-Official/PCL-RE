@@ -1,0 +1,12 @@
+{
+  "VersionCode": 423,
+  "Version": "2.99.3.0",
+  "Entries": [
+    "新增：恢复启动页 Tips 提示，并支持在 PCL\\hints.txt 中自定义",
+    "新增：更新日志随版本分发（changelog.json），更新后展示在线更新日志",
+    "优化：更新通道迁移至 Lunarise-Official/PCL-RE",
+    "安全：更新包新增 SHA-256 与 ECDSA 签名校验，拒绝未签名或校验失败的更新",
+    "安全：合并原版 Minecraft2Shell 缓解、安全敏感设置二次确认、SSL 证书验证默认开启",
+    "优化：版本号升级至 2.99.3.0（版本码 423），更新日志弹窗加宽"
+  ]
+}
