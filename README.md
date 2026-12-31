@@ -2,9 +2,9 @@
 
 **PCL RE** · 一个基于 PCL 2.99.0.0 的第三方加强版 Minecraft 启动器
 
-[![Release](https://img.shields.io/github/v/release/xiaohuijix/PCL-RE?style=flat-square&label=最新版本&color=3b82f6)](https://github.com/xiaohuijix/PCL-RE/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/xiaohuijix/PCL-RE/total?style=flat-square&label=下载量&color=3b82f6)](https://github.com/xiaohuijix/PCL-RE/releases)
-[![Issues](https://img.shields.io/github/issues/xiaohuijix/PCL-RE?style=flat-square&label=Issues&color=3b82f6)](https://github.com/xiaohuijix/PCL-RE/issues)
+[![Release](https://img.shields.io/github/v/release/Lunarise-Official/PCL-RE?style=flat-square&label=最新版本&color=3b82f6)](https://github.com/Lunarise-Official/PCL-RE/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Lunarise-Official/PCL-RE/total?style=flat-square&label=下载量&color=3b82f6)](https://github.com/Lunarise-Official/PCL-RE/releases)
+[![Issues](https://img.shields.io/github/issues/Lunarise-Official/PCL-RE?style=flat-square&label=Issues&color=3b82f6)](https://github.com/Lunarise-Official/PCL-RE/issues)
 [![Platform](https://img.shields.io/badge/平台-Windows%2064%20位-3b82f6?style=flat-square)](#运行环境)
 [![Based on PCL](https://img.shields.io/badge/基于-PCL%202.99.0.0-3b82f6?style=flat-square)](https://github.com/Meloong-Git/PCL)
 
@@ -45,7 +45,7 @@
 一句话概括：**如果原版 PCL 已经足够好用但有点“素”，PCL RE 就是把你最常接触的部分重新打磨一遍，让它更像自己的启动器。**
 
 - **基础**：PCL 2.99.0.0（VB.NET + WPF + .NET Framework 4.8）
-- **维护者**：Lunarise（GitHub: [xiaohuijix](https://github.com/xiaohuijix)）
+- **维护者**：Lunarise（GitHub: [Lunarise-Official](https://github.com/Lunarise-Official)）
 - **发布方式**：GitHub Releases，免安装单文件
 - **更新方式**：自建 GitHub 更新与公告通道，可在启动器内检查更新
 - **许可态度**：遵循[《PCL 分发有限许可》](https://shimo.im/docs/rGrd8pY8xWkt6ryW#anchor-X0bo)，保留原作者署名、正版购买提示，默认主题保持蓝色，源代码公开
@@ -56,7 +56,7 @@
 
 ### 下载
 
-前往 [GitHub Releases](https://github.com/xiaohuijix/PCL-RE/releases/latest) 获取最新版本：
+前往 [GitHub Releases](https://github.com/Lunarise-Official/PCL-RE/releases/latest) 获取最新版本：
 
 | 文件 | 说明 |
 |---|---|
@@ -85,7 +85,7 @@ PCL RE 在单实例检测上使用独立的互斥体名称，**不会像原版�
 
 ## PCL RE 和 PCL2 有什么不同
 
-> 下面所有改动都以“原版 PCL 2.99.0.0”为对照基准。具体到某个版本是否包含某项改动，请以 [Releases 发布说明](https://github.com/xiaohuijix/PCL-RE/releases) 为准。
+> 下面所有改动都以“原版 PCL 2.99.0.0”为对照基准。具体到某个版本是否包含某项改动，请以 [Releases 发布说明](https://github.com/Lunarise-Official/PCL-RE/releases) 为准。
 
 ### 1. 主题系统：从固定主题到自由调色
 
@@ -235,10 +235,11 @@ PCL RE 接管了自己的更新与公告通道，不再依赖原版 PCL 的更�
 
 **独立的更新通道**
 
-- 更新与公告文件托管在 GitHub 仓库 `xiaohuijix/PCL-RE` 的 `main` 分支：
+- 更新与公告文件托管在 GitHub 仓库 `Lunarise-Official/PCL-RE` 的 `main` 分支：
   - `notice.cfg`：版本号、公告编号与配置版本
   - `notice.json`：公告内容（支持重要级别与按钮）
-  - `ServerConfig.json`：下载地址与配置版本
+  - `ServerConfig.json`：下载地址、配置版本与更新包校验信息
+  - `changelog.json`：随版本分发的更新日志
   - `Latest.zip`：新版启动器压缩包
 - 更新检测与下载均支持 `gh-proxy.com` 镜像，适用于国内网络环境
 
@@ -256,9 +257,26 @@ PCL RE 接管了自己的更新与公告通道，不再依赖原版 PCL 的更�
 - 已读公告会被记录，不会在同一条公告上反复弹窗
 - **紧急公告 / 紧急更新**：发布端可发出高优先级公告，客户端会以醒目标题和警告样式弹出提示
 
+**更新安全与日志分发**
+
+- 更新包下载后会校验 **SHA-256** 与 **ECDSA P-256 签名**；缺少签名信息、公告版本码与配置版本码不一致、包体哈希不匹配或签名无效时一律拒绝更新
+- 合并原版 PCL 2.99.2.0 的安全改进：Minecraft2Shell 的 FreeType 文件替换与跳过校验保护、写入安全敏感设置前的二次确认、SSL 证书验证默认开启
+- 更新后若检测到版本变化，会优先拉取更新通道中的 `changelog.json` 展示本次更新日志；获取失败时自动回退到内置更新日志
+- 更新通道全部地址已迁移至 `Lunarise-Official/PCL-RE`；旧账号地址在 GitHub 重定向期间仍可兼容
+
+**启动页 Tips**
+
+- 启动游戏时，启动页下方会随机显示一条 Tips
+- 可在 PCL 数据目录下的 `PCL\hints.txt` 中每行写一条提示，自定义 Tips 内容
+
+**发布工具**
+
+- `PCLREPublisher.exe` 支持发布新版本、纯公告与紧急公告（`importantLevel=3`）
+- 发布新版本时自动计算 SHA-256、生成 ECDSA 签名，并可将多行更新日志写入 `changelog.json` 一并发布
+
 **更新相关修复**
 
-- 修复“点了立即更新没有任何反应”：配置版本未变化时也会从本地缓存加载更新地址；地址缺失时回退到内置发布页
+- 修复“点了立即更新没有任何反应”：配置版本未变化时也会从本地缓存加载更新地址；更新失败会直接提示具体原因
 - 修复更新后 exe 被删除且不会重启的问题
 - 修复更新配置中 `PatchUrls` 空数组导致的崩溃
 - 修复配置版本不递增导致客户端不拉取新配置的问题
@@ -345,7 +363,7 @@ A：进入 **设置 → 其他**：【启动器更新】选择「关闭更新提
 A：PCL RE 是个人维护的未签名程序，且具备全局键盘钩子、托盘、更新替换自身等行为，部分安全软件可能会误报。项目公开源代码，可自行审查或构建；如果仍不放心，请自行决定是否使用。
 
 **Q：怎么反馈问题或建议？**
-A：请到 [GitHub Issues](https://github.com/xiaohuijix/PCL-RE/issues) 反馈。涉及启动或更新问题时，附上 `PCL\Log1.txt` 日志会很有帮助。
+A：请到 [GitHub Issues](https://github.com/Lunarise-Official/PCL-RE/issues) 反馈。涉及启动或更新问题时，附上 `PCL\Log1.txt` 日志会很有帮助。
 
 ---
 
@@ -353,10 +371,10 @@ A：请到 [GitHub Issues](https://github.com/xiaohuijix/PCL-RE/issues) 反馈�
 
 - **自动检查**：启动时检查更新（可在设置中关闭）
 - **手动检查**：更多 → 关于与鸣谢 → 检查更新，或 设置 → 其他 → 检查更新
-- **更新流程**：下载 `Latest.zip` → 校验并解压出新版 exe → 替换当前 exe 并自动重启
+- **更新流程**：下载 `Latest.zip` → 校验 SHA-256 与 ECDSA 签名 → 解压出新版 exe → 替换当前 exe 并自动重启
 - **更新包内文件名**：`Latest.zip` 中固定包含 `Plain Craft Launcher 2.exe`，这是为了兼容不同版本启动器的更新替换逻辑而保留的内部名称，和你的程序实际文件名无关
-- **公告仓库**：`https://github.com/xiaohuijix/PCL-RE`（`main` 分支）
-- **更新源镜像**：`https://gh-proxy.com/https://raw.githubusercontent.com/xiaohuijix/PCL-RE/main`
+- **公告仓库**：`https://github.com/Lunarise-Official/PCL-RE`（`main` 分支）
+- **更新源镜像**：`https://gh-proxy.com/https://raw.githubusercontent.com/Lunarise-Official/PCL-RE/main`
 
 健康检查：如果更新时出现网络错误，可以在「关于与鸣谢 → 检查更新」中重试，确认当前网络能够访问 `gh-proxy.com` 或 GitHub。
 
@@ -428,9 +446,9 @@ PCL RE 站在许多人的肩膀上：
 
 **链接**
 
-- 项目主页：<https://github.com/xiaohuijix/PCL-RE>
-- 最新版本：<https://github.com/xiaohuijix/PCL-RE/releases/latest>
-- 问题反馈：<https://github.com/xiaohuijix/PCL-RE/issues>
+- 项目主页：<https://github.com/Lunarise-Official/PCL-RE>
+- 最新版本：<https://github.com/Lunarise-Official/PCL-RE/releases/latest>
+- 问题反馈：<https://github.com/Lunarise-Official/PCL-RE/issues>
 - 原版 PCL：<https://github.com/Meloong-Git/PCL> · <https://meloong.com/pcl>
 - PCL 帮助文档：<https://github.com/LTCatt/PCL2Help>
 - Campfire：<https://github.com/Xocio/Campfire>
