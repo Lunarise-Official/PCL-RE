@@ -1,11 +1,11 @@
 [
   {
-    "id": 1007,
+    "id": 1008,
     "requirements": {},
     "importantLevel": 1,
     "isUpdate": true,
-    "title": "PCL RE 2.99.3.0",
-    "description": "更新内容见更新日志。",
+    "title": "PCL RE 2.99.3.1",
+    "description": "修复旧版无法更新到新版的问题。",
     "buttons": [
       { "text": "立即更新", "actions": { "update":{"requireUserInput":false} } },
       { "text": "稍后", "actions": { "stop": {} } }
