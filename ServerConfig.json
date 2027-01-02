@@ -1,8 +1,8 @@
 {
-  "Version": 102,
+  "Version": 103,
   "Update": {
     "Release": {
-      "DownloadUrls": ["https://gh-proxy.com/https://github.com/Lunarise-Official/PCL-RE/releases/latest/download/Latest.zip"],
+      "DownloadUrls": ["https://gh-proxy.com/https://github.com/Lunarise-Official/PCL-RE/releases/download/v425/Latest.zip"],
       "VersionCode": 425,
       "Sha256": "3fe4fc1d74fab62acfb5e527d569b55cbf4100f08e71513ebea36a16559b5b74",
       "Signature": "tGMjWWOuLUEFXSumqk23eWvm+//u7Bu3jSH3PInu5FjYTB/DntsMmQfwwQwU0BEo+Qt3C24gziPbMf+ZKSD45Q=="
